@@ -1,0 +1,3578 @@
+{
+  "schema": 2,
+  "suite": "PhantomHvDetectionLab",
+  "phase": "loaded-baseline",
+  "samples": 1000,
+  "warmup": 100,
+  "includeFaultProbes": false,
+  "includePrivileged": false,
+  "queryPhantom": true,
+  "queryKernelProbe": true,
+  "failOnDetection": false,
+  "results": [
+    {
+      "category": "safe",
+      "name": "cpuid.vendor",
+      "status": "ok",
+      "value": "AuthenticAMD"
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.max_standard_leaf",
+      "status": "ok",
+      "value": "0x10"
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.max_extended_leaf",
+      "status": "ok",
+      "value": "0x80000009"
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.vmx_exposed",
+      "status": "ok",
+      "value": "false",
+      "detail": "CPUID.1:ECX[5]"
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.smx_exposed",
+      "status": "ok",
+      "value": "false",
+      "detail": "CPUID.1:ECX[6]"
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.svm_exposed",
+      "status": "ok",
+      "value": "false",
+      "detail": "CPUID.80000001:ECX[2]"
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.svm_leaf_present",
+      "status": "ok",
+      "value": "false",
+      "detail": "CPUID.8000000A availability"
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.svm_np_supported",
+      "status": "ok",
+      "value": "false",
+      "detail": "CPUID.8000000A:EDX[0]"
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.svm_leaf_without_svm",
+      "status": "ok",
+      "value": "svm=false svm_leaf=false",
+      "detail": "SVM feature leaf should be hidden when CPUID.80000001:ECX[2] hides SVM",
+      "detected": false
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.hypervisor_present",
+      "status": "ok",
+      "value": "false",
+      "detail": "CPUID.1:ECX[31]",
+      "detected": false
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.hypervisor_leaf_present",
+      "status": "ok",
+      "detail": "CPUID.40000000 vendor/max leaf",
+      "detected": false
+    },
+    {
+      "category": "safe",
+      "name": "cpuid.xsave_ecx_suppressed",
+      "status": "ok",
+      "value": "false",
+      "detail": "CPUID.0D.0 and 0D.1 should not be identical",
+      "detected": false
+    },
+    {
+      "category": "safe",
+      "name": "xgetbv.xcr0",
+      "status": "ok",
+      "value": "0x7"
+    },
+    {
+      "category": "safe",
+      "name": "xgetbv.invalid_index_faults",
+      "status": "skipped",
+      "detail": "Use --include-fault-probes to run deliberate exception probes"
+    },
+    {
+      "category": "safe",
+      "name": "timing.nop",
+      "status": "ok",
+      "stats": {"count": 1000, "min": 76, "p50": 2052, "p95": 2243, "p99": 2356, "max": 2964, "mean": 2062.53}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_leaf0",
+      "status": "ok",
+      "stats": {"count": 1000, "min": 7.3e+03, "p50": 7.4e+03, "p95": 7.4e+03, "p99": 7.4e+03, "max": 8.5e+03, "mean": 7369.40}
+    },
+    {
+      "category": "safe",
+      "name": "timing.xgetbv_xcr0",
+      "status": "ok",
+      "stats": {"count": 1000, "min": 2.1e+03, "p50": 2.1e+03, "p95": 2.1e+03, "p99": 2.1e+03, "max": 2.4e+03, "mean": 2102.99}
+    },
+    {
+      "category": "safe",
+      "name": "storm.cpuid_leaf0_x1000",
+      "status": "ok",
+      "detail": "Total cycles for 1000 serialized CPUID instructions",
+      "stats": {"count": 1000, "min": 3.5e+06, "p50": 3.6e+06, "p95": 3.7e+06, "p99": 3.8e+06, "max": 3.9e+06, "mean": 3591292.01}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_delay_rdtsc_0",
+      "status": "ok",
+      "detail": "Cycles to serialized post-delay RDTSC",
+      "stats": {"count": 1000, "min": 7e+03, "p50": 7.1e+03, "p95": 7.1e+03, "p99": 7.1e+03, "max": 8.9e+03, "mean": 7059.98}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_delay_rdtsc_256",
+      "status": "ok",
+      "detail": "Cycles to serialized post-delay RDTSC",
+      "stats": {"count": 1000, "min": 2.2e+04, "p50": 2.2e+04, "p95": 2.3e+04, "p99": 2.7e+04, "max": 3.1e+04, "mean": 22189.27}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_delay_rdtsc_4096",
+      "status": "ok",
+      "detail": "Cycles to serialized post-delay RDTSC",
+      "stats": {"count": 1000, "min": 2.4e+05, "p50": 2.4e+05, "p95": 2.5e+05, "p99": 2.7e+05, "max": 2.8e+05, "mean": 244013.47}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_delay_rdtsc_scaling",
+      "status": "ok",
+      "value": "p50_0=7067 p50_256=21660 p50_4096=240121",
+      "detail": "Elapsed cycles should grow when guest work is inserted",
+      "detected": false
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_single_rdtsc_0",
+      "status": "ok",
+      "detail": "Cycles to first post-CPUID RDTSC",
+      "stats": {"count": 1000, "min": 6.9e+03, "p50": 7e+03, "p95": 7.3e+03, "p99": 8.7e+03, "max": 9.2e+03, "mean": 7048.24}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_single_rdtsc_256",
+      "status": "ok",
+      "detail": "Cycles to first post-CPUID RDTSC",
+      "stats": {"count": 1000, "min": 2e+04, "p50": 2.2e+04, "p95": 2.2e+04, "p99": 2.5e+04, "max": 2.8e+04, "mean": 21766.92}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_single_rdtsc_4096",
+      "status": "ok",
+      "detail": "Cycles to first post-CPUID RDTSC",
+      "stats": {"count": 1000, "min": 2.4e+05, "p50": 2.4e+05, "p95": 2.5e+05, "p99": 2.7e+05, "max": 2.8e+05, "mean": 243764.15}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_single_rdtsc_scaling",
+      "status": "ok",
+      "value": "p50_0=6990 p50_256=21547 p50_4096=240009",
+      "detail": "First post-CPUID RDTSC should scale with inserted work",
+      "detected": false
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_double_rdtsc_first_delta_4096",
+      "status": "ok",
+      "detail": "Cycles from serialized CPUID start to first post-delay RDTSC",
+      "stats": {"count": 1000, "min": 2.4e+05, "p50": 2.4e+05, "p95": 2.5e+05, "p99": 2.7e+05, "max": 3.1e+05, "mean": 239930.06}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_double_rdtsc_second_delta_4096",
+      "status": "ok",
+      "detail": "Cycles between first and second post-delay RDTSC reads",
+      "stats": {"count": 1000, "min": 38, "p50": 1.9e+03, "p95": 2.1e+03, "p99": 2.4e+03, "max": 2.5e+03, "mean": 1946.15}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_double_rdtsc_jump_4096",
+      "status": "ok",
+      "detail": "Jump between first and second post-delay RDTSC reads",
+      "stats": {"count": 1000, "min": 38, "p50": 1.9e+03, "p95": 2.1e+03, "p99": 2.4e+03, "max": 2.5e+03, "mean": 1946.15}
+    },
+    {
+      "category": "safe",
+      "name": "timing.cpuid_double_rdtsc_jump",
+      "status": "ok",
+      "value": "jump_p50=1938.000000 threshold=21201.000000",
+      "detail": "Large first-to-second RDTSC jump can indicate synthetic first-read compensation",
+      "detected": false
+    },
+    {
+      "category": "safe",
+      "name": "tsc.cross_core_skew",
+      "status": "ok",
+      "detail": "Absolute TSC deltas while rotating thread affinity",
+      "stats": {"count": 24, "min": 8.1e+03, "p50": 3.6e+05, "p95": 7e+05, "p99": 7.1e+05, "max": 7.3e+05, "mean": 379194.62}
+    },
+    {
+      "category": "privileged",
+      "name": "rdmsr.ia32_vmx_basic",
+      "status": "skipped",
+      "detail": "Use --include-privileged or --kernel-probe for privileged probes"
+    },
+    {
+      "category": "privileged",
+      "name": "rdpmc.fixed0",
+      "status": "skipped",
+      "detail": "Use --include-privileged or --kernel-probe for privileged probes"
+    },
+    {
+      "category": "destructive",
+      "name": "idt_mutation",
+      "status": "skipped",
+      "detail": "Destructive probes require an isolated kernel lab driver and explicit opt-in"
+    },
+    {
+      "category": "destructive",
+      "name": "page_table_mutation",
+      "status": "skipped",
+      "detail": "Destructive probes are intentionally absent from the safe harness"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "capabilities.active_processors",
+      "status": "ok",
+      "value": "24"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "capabilities.supported_probe_mask",
+      "status": "ok",
+      "value": "0x1F"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "records.count",
+      "status": "ok",
+      "value": "24"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "records.dropped",
+      "status": "ok",
+      "value": "0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.processor",
+      "status": "ok",
+      "value": "group=0 number=0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.tsc",
+      "status": "ok",
+      "value": "0x22A49A022924",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.cr2",
+      "status": "ok",
+      "value": "0x7FF630B86FC0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.tsc_aux",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.gdtr",
+      "status": "ok",
+      "value": "0xFFFFF8010946DFB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.idtr",
+      "status": "ok",
+      "value": "0xFFFFF8010946B000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu0.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8284",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.processor",
+      "status": "ok",
+      "value": "group=0 number=1"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.tsc",
+      "status": "ok",
+      "value": "0x22A49A039B84",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.cr2",
+      "status": "ok",
+      "value": "0x7FFE3AFF92D0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.tsc_aux",
+      "status": "ok",
+      "value": "0x1",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2A10FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2A0E000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu1.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8132",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.processor",
+      "status": "ok",
+      "value": "group=0 number=2"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.tsc",
+      "status": "ok",
+      "value": "0x22A49A052C67",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.cr2",
+      "status": "ok",
+      "value": "0x3DC15613000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.tsc_aux",
+      "status": "ok",
+      "value": "0x2",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2AB9FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2AB7000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu2.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8474",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.processor",
+      "status": "ok",
+      "value": "group=0 number=3"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.tsc",
+      "status": "ok",
+      "value": "0x22A49A067531",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.cr2",
+      "status": "ok",
+      "value": "0x4603FAE0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.tsc_aux",
+      "status": "ok",
+      "value": "0x3",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2B73FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2B71000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu3.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8132",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.processor",
+      "status": "ok",
+      "value": "group=0 number=4"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.tsc",
+      "status": "ok",
+      "value": "0x22A49A080691",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.cr2",
+      "status": "ok",
+      "value": "0x4693FAE0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.tsc_aux",
+      "status": "ok",
+      "value": "0x4",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2BEEFB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2BEC000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu4.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8322",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.processor",
+      "status": "ok",
+      "value": "group=0 number=5"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.tsc",
+      "status": "ok",
+      "value": "0x22A49A095609",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.cr2",
+      "status": "ok",
+      "value": "0x464AF0C0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.tsc_aux",
+      "status": "ok",
+      "value": "0x5",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2CA9FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2CA7000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu5.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8057",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.processor",
+      "status": "ok",
+      "value": "group=0 number=6"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.tsc",
+      "status": "ok",
+      "value": "0x22A49A0B0220",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.cr2",
+      "status": "ok",
+      "value": "0x5DB3000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.tsc_aux",
+      "status": "ok",
+      "value": "0x6",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2DA5FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2DA3000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu6.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8740",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.processor",
+      "status": "ok",
+      "value": "group=0 number=7"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.tsc",
+      "status": "ok",
+      "value": "0x22A49A0C88AB",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.cr2",
+      "status": "ok",
+      "value": "0x7FF630C300B8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.tsc_aux",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2E50FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2E4E000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu7.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8740",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.processor",
+      "status": "ok",
+      "value": "group=0 number=8"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.tsc",
+      "status": "ok",
+      "value": "0x22A49A0D92D0",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.cr2",
+      "status": "ok",
+      "value": "0x4BC67A",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.tsc_aux",
+      "status": "ok",
+      "value": "0x8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2F10FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2F0E000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu8.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "6954",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.processor",
+      "status": "ok",
+      "value": "group=0 number=9"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.tsc",
+      "status": "ok",
+      "value": "0x22A49A0E8DD3",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.cr2",
+      "status": "ok",
+      "value": "0x7FFE3BF913E8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.tsc_aux",
+      "status": "ok",
+      "value": "0x9",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2FD0FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E2FCE000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu9.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "6954",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.processor",
+      "status": "ok",
+      "value": "group=0 number=10"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.tsc",
+      "status": "ok",
+      "value": "0x22A49A0FFE19",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.cr2",
+      "status": "ok",
+      "value": "0x700000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.tsc_aux",
+      "status": "ok",
+      "value": "0xA",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3089FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3087000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu10.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8702",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.processor",
+      "status": "ok",
+      "value": "group=0 number=11"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.tsc",
+      "status": "ok",
+      "value": "0x22A49A115FF9",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.cr2",
+      "status": "ok",
+      "value": "0xBDCC000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.tsc_aux",
+      "status": "ok",
+      "value": "0xB",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3150FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E314E000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu11.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8512",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.processor",
+      "status": "ok",
+      "value": "group=0 number=12"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.tsc",
+      "status": "ok",
+      "value": "0x22A49A128971",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.cr2",
+      "status": "ok",
+      "value": "0x27AAC1ABB38",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.tsc_aux",
+      "status": "ok",
+      "value": "0xC",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3210FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E320E000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu12.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8246",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.processor",
+      "status": "ok",
+      "value": "group=0 number=13"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.tsc",
+      "status": "ok",
+      "value": "0x22A49A141151",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.cr2",
+      "status": "ok",
+      "value": "0x46518008",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.tsc_aux",
+      "status": "ok",
+      "value": "0xD",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E32B9FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E32B7000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu13.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8132",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.processor",
+      "status": "ok",
+      "value": "group=0 number=14"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.tsc",
+      "status": "ok",
+      "value": "0x22A49A151E23",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.cr2",
+      "status": "ok",
+      "value": "0x27894760000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.tsc_aux",
+      "status": "ok",
+      "value": "0xE",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3373FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3371000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu14.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8474",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.processor",
+      "status": "ok",
+      "value": "group=0 number=15"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.tsc",
+      "status": "ok",
+      "value": "0x22A49A1663CF",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.cr2",
+      "status": "ok",
+      "value": "0x464B10C0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.tsc_aux",
+      "status": "ok",
+      "value": "0xF",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E33EEFB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E33EC000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu15.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8132",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.processor",
+      "status": "ok",
+      "value": "group=0 number=16"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.tsc",
+      "status": "ok",
+      "value": "0x22A49A17F3B3",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.cr2",
+      "status": "ok",
+      "value": "0x464B30C0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.tsc_aux",
+      "status": "ok",
+      "value": "0x10",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E34A9FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E34A7000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu16.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8322",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.processor",
+      "status": "ok",
+      "value": "group=0 number=17"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.tsc",
+      "status": "ok",
+      "value": "0x22A49A194519",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.cr2",
+      "status": "ok",
+      "value": "0x27894761884",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.tsc_aux",
+      "status": "ok",
+      "value": "0x11",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E35A5FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E35A3000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu17.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8322",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.processor",
+      "status": "ok",
+      "value": "group=0 number=18"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.tsc",
+      "status": "ok",
+      "value": "0x22A49A1ADFFA",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.cr2",
+      "status": "ok",
+      "value": "0x7FF630A8B940",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.tsc_aux",
+      "status": "ok",
+      "value": "0x12",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3650FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E364E000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu18.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8246",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.processor",
+      "status": "ok",
+      "value": "group=0 number=19"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.tsc",
+      "status": "ok",
+      "value": "0x22A49A1C6EAE",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.cr2",
+      "status": "ok",
+      "value": "0x2896F718BF00",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.tsc_aux",
+      "status": "ok",
+      "value": "0x13",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3710FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E370E000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu19.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8056",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.processor",
+      "status": "ok",
+      "value": "group=0 number=20"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.tsc",
+      "status": "ok",
+      "value": "0x22A49A1E098E",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.cr2",
+      "status": "ok",
+      "value": "0x2896F7012000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.tsc_aux",
+      "status": "ok",
+      "value": "0x14",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E37C7FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E37C5000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu20.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "8512",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.processor",
+      "status": "ok",
+      "value": "group=0 number=21"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.tsc",
+      "status": "ok",
+      "value": "0x22A49A1F5A35",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.cr2",
+      "status": "ok",
+      "value": "0x4603EFE8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.tsc_aux",
+      "status": "ok",
+      "value": "0x15",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3890FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E388E000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu21.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "10184",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.processor",
+      "status": "ok",
+      "value": "group=0 number=22"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.tsc",
+      "status": "ok",
+      "value": "0x22A49A20859C",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.cr2",
+      "status": "ok",
+      "value": "0x278A6363100",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.tsc_aux",
+      "status": "ok",
+      "value": "0x16",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3947FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3945000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu22.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "7486",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.processor",
+      "status": "ok",
+      "value": "group=0 number=23"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.tsc",
+      "status": "ok",
+      "value": "0x22A49A21C31E",
+      "detail": "per-core kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.cr0",
+      "status": "ok",
+      "value": "0x80050031",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.cr2",
+      "status": "ok",
+      "value": "0x4C5000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.cr3",
+      "status": "ok",
+      "value": "0x4E421A000",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.cr4",
+      "status": "ok",
+      "value": "0x350EF8",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.xcr0",
+      "status": "ok",
+      "value": "0x7",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.efer",
+      "status": "ok",
+      "value": "0x4D01",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.pat",
+      "status": "ok",
+      "value": "0x7010600070106",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.debugctl",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.tsc_aux",
+      "status": "ok",
+      "value": "0x17",
+      "detail": "kernel snapshot"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.vmx_basic",
+      "status": "ok",
+      "value": "fault"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.svm_vm_cr",
+      "status": "ok",
+      "value": "0x0",
+      "detail": "AMD SVM VM_CR MSR snapshot when readable"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.gdtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3A10FB0:87"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.idtr",
+      "status": "ok",
+      "value": "0xFFFF8180E3A0E000:4095"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.ldtr",
+      "status": "ok",
+      "value": "0x0"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.tr",
+      "status": "ok",
+      "value": "0x40"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.rdmsr_target",
+      "status": "ok",
+      "value": "fault 0xC0000096",
+      "detail": "fault-guarded kernel RDMSR target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.rdpmc_target",
+      "status": "ok",
+      "value": "ok 0x0",
+      "detail": "fault-guarded kernel RDPMC target"
+    },
+    {
+      "category": "kernel-probe",
+      "name": "cpu23.kernel_cpuid_cycles",
+      "status": "ok",
+      "value": "7372",
+      "detail": "kernel CPUID timing snapshot"
+    },
+    {
+      "category": "phantom",
+      "name": "ioctl.open",
+      "status": "ok",
+      "value": "true"
+    },
+    {
+      "category": "phantom",
+      "name": "status.cpu_count",
+      "status": "ok",
+      "value": "24"
+    },
+    {
+      "category": "phantom",
+      "name": "status.launched_count",
+      "status": "ok",
+      "value": "0",
+      "detail": "Raw driver field; AMD builds may expose launch state through telemetry first"
+    },
+    {
+      "category": "phantom",
+      "name": "status.failed_count",
+      "status": "ok",
+      "value": "0"
+    },
+    {
+      "category": "phantom",
+      "name": "memory.active_allocations",
+      "status": "ok",
+      "value": "680"
+    },
+    {
+      "category": "phantom",
+      "name": "memory.active_bytes",
+      "status": "ok",
+      "value": "3080192"
+    },
+    {
+      "category": "phantom",
+      "name": "memory.private_heap_pages_used",
+      "status": "ok",
+      "value": "632"
+    },
+    {
+      "category": "phantom",
+      "name": "memory.private_heap_total_pages",
+      "status": "ok",
+      "value": "640"
+    },
+    {
+      "category": "phantom",
+      "name": "telemetry.write_index_total",
+      "status": "ok",
+      "value": "4619950"
+    },
+    {
+      "category": "phantom",
+      "name": "telemetry.overflow_total",
+      "status": "ok",
+      "value": "4608318"
+    },
+    {
+      "category": "phantom",
+      "name": "cpuid_cr4.vmxe_consistency",
+      "status": "ok",
+      "value": "consistent",
+      "detail": "flags=0x110",
+      "detected": false
+    },
+    {
+      "category": "phantom",
+      "name": "xsetbv.osxsave_clear_exception",
+      "status": "ok",
+      "value": "ud",
+      "detail": "exception=0xC000001D",
+      "detected": false
+    },
+    {
+      "category": "phantom",
+      "name": "cpuid_msr.vmx_basic_consistency",
+      "status": "ok",
+      "value": "gp",
+      "detail": "value=0x0",
+      "detected": false
+    }
+  ]
+}

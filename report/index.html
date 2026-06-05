@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhantomHvDetectionLab Console</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="shell-header">
+    <div>
+      <p class="eyebrow">PHANTOM / HV DETECTION LAB</p>
+      <h1>PhantomHvDetectionLab</h1>
+      <p class="subhead">Load native, unloaded, loaded, hooks, Phantom, or kernel-probe outputs and compare them by test name.</p>
+    </div>
+    <div class="signal-strip" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel intake-panel">
+      <div class="toolbar">
+        <label>
+          Result files
+          <input id="fileInput" type="file" multiple accept=".json,.csv,application/json,text/csv">
+        </label>
+        <label>
+          Warn ratio
+          <input id="warnRatio" type="number" min="1" max="100" step="0.05" value="1.25">
+        </label>
+        <label>
+          Metric
+          <select id="metricSelect">
+            <option value="p50">P50</option>
+            <option value="mean">Mean</option>
+            <option value="p95">P95</option>
+            <option value="p99">P99</option>
+            <option value="max">Max</option>
+            <option value="min">Min</option>
+          </select>
+        </label>
+        <button id="clearBtn" type="button">Clear</button>
+      </div>
+      <div id="dropZone" class="drop-zone">DROP JSON / CSV ARTIFACTS</div>
+    </section>
+
+    <section class="summary-grid" id="summary"></section>
+
+    <section class="panel compare-panel">
+      <div class="compare-head">
+        <div>
+          <h2>Run Compare</h2>
+          <p>Choose unloaded/native as baseline and loaded/hooks as target for a direct diff.</p>
+        </div>
+        <div class="compare-controls">
+          <label>
+            Baseline
+            <select id="baselineSelect"></select>
+          </label>
+          <label>
+            Target
+            <select id="targetSelect"></select>
+          </label>
+        </div>
+      </div>
+      <div id="compareSummary" class="compare-summary"></div>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" data-view="compare" type="button">Compare</button>
+        <button class="tab" data-view="timing" type="button">Timing</button>
+        <button class="tab" data-view="detections" type="button">Detections</button>
+        <button class="tab" data-view="phantom" type="button">Phantom</button>
+        <button class="tab" data-view="kernel" type="button">Kernel Probe</button>
+        <button class="tab" data-view="all" type="button">All Results</button>
+      </div>
+
+      <div class="filters">
+        <label>
+          Search
+          <input id="searchBox" type="search" placeholder="cpuid, svm, timing, rdmsr">
+        </label>
+        <label>
+          Category
+          <select id="categoryFilter">
+            <option value="">All categories</option>
+          </select>
+        </label>
+        <label>
+          Diff mode
+          <select id="diffMode">
+            <option value="all">All rows</option>
+            <option value="changed">Changed only</option>
+            <option value="detections">Detection flips</option>
+            <option value="timing">Timing only</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="view"></div>
+    </section>
+  </main>
+
+  <script src="src/parser.js"></script>
+  <script src="src/state.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
